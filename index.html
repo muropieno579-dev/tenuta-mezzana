@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Tenuta Mezzana — Menù Digitale | Cutrofiano, Salento</title>
+  <meta name="description" content="Menù digitale interattivo di Tenuta Mezzana, Azienda Agrituristica e Ristorante in Contrada Mezzana, Cutrofiano (Lecce, Salento). Dal campo alla tavola." />
+
+  <!-- Google Fonts: Cormorant Garamond (Serif Luxury) + Plus Jakarta Sans (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pietra: '#FAF7F2',
+            pietraDark: '#F0EAE0',
+            ulivo: '#2C3E2D',
+            ulivoLight: '#3D543E',
+            oro: '#C59B27',
+            oroLight: '#DFBE5F',
+            terracotta: '#A65E46',
+            antracite: '#1E1E1E',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            luxury: '0 18px 45px -15px rgba(44, 62, 45, 0.14)',
+            card: '0 10px 30px -12px rgba(30, 30, 30, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- ES Module Import Map: React 18 + HTM + Lucide React -->
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.3.1",
+        "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+        "htm": "https://esm.sh/htm@3.1.1",
+        "lucide-react": "https://esm.sh/lucide-react@0.460.0?deps=react@18.3.1"
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #1E1E1E;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Animazioni fluide QR mobile-first */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes modalScaleIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .animate-modal-in {
+      animation: modalScaleIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Nasconde scrollbar orizzontale sui filtri categoria mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Pattern sottile pietra leccese per separatori */
+    .salento-divider {
+      background-image: radial-gradient(circle, rgba(197, 155, 39, 0.25) 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+  </style>
+</head>
+<body class="bg-pietra text-antracite selection:bg-oro/25 selection:text-ulivo">
+  <div id="root">
+    <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FAF7F2;color:#2C3E2D;font-family:'Cormorant Garamond',serif;font-size:1.5rem;">
+      Tenuta Mezzana...
+    </div>
+  </div>
+
+  <script type="module" src="./App.js"></script>
+</body>
+</html>
